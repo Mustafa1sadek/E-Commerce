@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductsService } from '../../services/products.service';
+import { product } from '../../models/product';
 ProductsService
 @Component({
   selector: 'app-all-products',
@@ -8,8 +9,10 @@ ProductsService
 })
 
 export class AllProductsComponent implements OnInit  {
-
-  products:any[]=[];
+  cart:any[] = [];
+  cartss:any[] = [];
+  cartOfUser:any[] = [];
+  products:product[]=[];
   Categories:any[] = [];
   carts:any[] = [];
   loading!:boolean;
@@ -20,6 +23,9 @@ export class AllProductsComponent implements OnInit  {
     this.getAllProducts();
     this.getAllCategories();
     (localStorage.getItem('items') == null)? this.carts = [] : this.carts = JSON.parse(localStorage.getItem('items')!);
+
+
+
   }
 
   getAllProducts(){
@@ -63,7 +69,6 @@ export class AllProductsComponent implements OnInit  {
   addToCart(event:any){
 
     let flag = true;
-
     if (this.carts.length == 0) {
       this.carts.push(event);
       localStorage.setItem('items' , JSON.stringify(this.carts))

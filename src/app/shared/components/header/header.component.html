@@ -1,10 +1,17 @@
 <nav>
   <div class="container">
-    <div class="content">
+    <div class="content ">
       <h2 class="logo">Market</h2>
       <ul>
-        <li routerLink="/products" >Products</li>
-        <li routerLink="/cart" >Cart</li>
+        <li routerLink="/products" *ngIf="isLogin" >Products</li>
+        <li routerLink="/cart" *ngIf="isLogin" >Cart</li>
+        <li routerLink="/login" *ngIf="!isLogin" >Login</li>
+        <li routerLink="/register" *ngIf="!isLogin" >Register</li>
+        <li routerLink="/view" *ngIf=" isAdmin && isLogin" >View</li>
+        <li routerLink="/addProduct" *ngIf=" isAdmin && isLogin" >AddProduct</li>
+        <li *ngIf="isLogin" (click)="clickLogOut()"  routerLink="/logOut"> LogOut </li>
+
+
       </ul>
     </div>
   </div>

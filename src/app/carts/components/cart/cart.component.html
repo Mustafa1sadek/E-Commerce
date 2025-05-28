@@ -1,8 +1,8 @@
 <div class="cartBox">
   <h1 class="text-danger"></h1>
   <div class="headCart">
-    <p class="lead">You Have <label class="text-danger">2</label>item in your cart</p>
-    <span class="text-danger cart-header">Clear Shopping Cart</span>
+    <p class="lead">You Have <label class="text-danger">{{cart.length}}</label>item in your cart</p>
+    <span class="text-danger cart-header" (click)="claerAll()">Clear Shopping Cart</span>
   </div>
   <table class="table table-striped">
     <thead>
@@ -16,20 +16,20 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><img src="" alt=""></td>
-        <td>Test Title</td>
-        <td>150 L.E</td>
+      <tr *ngFor="let product of cart ; let i = index">
+        <td><img src="{{product.item.image}}" alt=""></td>
+        <td>{{product.item.title}}</td>
+        <td>{{product.item.price}} </td>
         <td>
           <div class="quantity">
-            <button class="btn btn-dark">+</button>
-            <input type="number" min="1" class="form-control">
-            <button class="btn btn-dark">-</button>
+            <button class="btn btn-dark" (click)="increaseQuantity(i)">+</button>
+            <input type="number" min="1" value="1" [(ngModel)]="product.item.quantity" (ngModelChange)="updateQuantity(i)" class="form-control">
+            <button class="btn btn-dark" (click)="decreaseQuantity(i)">-</button>
           </div>
         </td>
-        <td>200 L.E</td>
+        <td>{{product.item.quantity*product.item.price || product.item.price*1}}</td>
         <td>
-          <button class="btn btn-danger">Delete</button>
+          <button class="btn btn-danger" (click)="removeItem(i)">Delete</button>
         </td>
       </tr>
     </tbody>
@@ -39,10 +39,28 @@
         <th></th>
         <th></th>
         <th></th>
-        <th>Total : 1500</th>
-        <th><button class="btn btn-success">Order Now</button></th>
+        <th>Total : {{total}}</th>
+        <th><button class="btn btn-success" (click)="addCart()" >Order Now</button></th>
       </tr>
     </tfoot>
   </table>
 </div>
-<div class="alert alert-success" role="alert"><strong>Well done!</strong> Your Order is Successfully Send</div>
+<div class="alert alert-success" *ngIf="success" role="alert"><strong>Well done!</strong> Your Order is Successfully Send</div>
+
+
+<!-- <tr *ngFor="let product of carts; let i = index">
+  <td><img src="{{product.item.image}}" alt=""></td>
+  <td>{{product.item.title}}</td>
+  <td>{{product.item.price}}</td>
+  <td>
+    <div class="quantity">
+      <button class="btn btn-dark" (click)="increaseQuantity(i)">+</button>
+      <input type="number" min="1" [(ngModel)]="product.item.quantity" (ngModelChange)="validateQuantity(i)" class="form-control">
+      <button class="btn btn-dark" (click)="decreaseQuantity(i)">-</button>
+    </div>
+  </td>
+  <td>{{ product.item.quantity * product.item.price }}</td>
+  <td>
+    <button class="btn btn-danger" (click)="removeItem(i)">Delete</button>
+  </td>
+</tr> -->

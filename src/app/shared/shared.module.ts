@@ -1,29 +1,31 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeaderComponent } from './components/header/header.component';
 import { RouterModule } from '@angular/router';
 import {  HttpClientModule } from '@angular/common/http';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { SelectComponent } from './components/select/select.component';
+import { HeaderComponent } from './components/header/header.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 
 @NgModule({
   declarations: [
-    HeaderComponent,
     SpinnerComponent,
-    SelectComponent
+    SelectComponent,
+    HeaderComponent
   ],
   imports: [
     CommonModule,
     RouterModule,
     HttpClientModule,
-    
+    ReactiveFormsModule
   ],
   exports:[
-    HeaderComponent,
     SpinnerComponent,
-    SelectComponent
+    SelectComponent,
+    HeaderComponent,
+    ReactiveFormsModule
   ]
 })
 export class SharedModule { }

@@ -1,0 +1,133 @@
+<!-- <div class="cartBox">
+
+  <form formGroup="form">
+    <div class="row">
+      <div class="col-md-3">
+        <label for="">Start date</label>
+        <input type="date" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label for="">End date</label>
+        <input type="date" class="form-control">
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-success"  >Apply</button>
+      </div>
+    </div>
+  </form>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Date</th>
+        <th >Quantity</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cart of carts ; let i = index">
+        <td></td>
+        <td>{{ cart[2] | date:'dd/MM/yyyy hh:mm a' }} </td>
+        <td>{{cart[1].length}} </td>
+        <td>{{cart[0].email}} </td>
+
+        <td>
+        </td>
+        <td>
+          <button class="btn btn-danger" >Delete</button>
+
+          <button class="btn btn-primary" (click)="openModal(cart)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+
+
+
+
+<!-- <tr *ngFor="let product of carts; let i = index">
+  <td><img src="{{product.item.image}}" alt=""></td>
+  <td>{{product.item.title}}</td>
+  <td>{{product.item.price}}</td>
+  <td>
+    <div class="quantity">
+      <button class="btn btn-dark" (click)="increaseQuantity(i)">+</button>
+      <input type="number" min="1" [(ngModel)]="product.item.quantity" (ngModelChange)="validateQuantity(i)" class="form-control">
+      <button class="btn btn-dark" (click)="decreaseQuantity(i)">-</button>
+    </div>
+  </td>
+  <td>{{ product.item.quantity * product.item.price }}</td>
+  <td>
+    <button class="btn btn-danger" (click)="removeItem(i)">Delete</button>
+  </td>
+</tr> -->
+
+
+
+
+
+
+<div class="cartBox">
+
+
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Date</th>
+        <th>Quantity</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cart of carts; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ cart[2] | date: 'dd/MM/yyyy hh:mm a' }}</td>
+        <td>{{ cart[1].length }}</td>
+        <td>{{ cart[0].email }}</td>
+        <td>
+          <button class="btn btn-danger" (click)="deleteCart(i)">Delete</button>
+          <button class="btn btn-primary" (click)="openModal(cart)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- نافذة التفاصيل عند الضغط على "View" -->
+<div *ngIf="isModalOpen" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Cart Details</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of selectedCart[1]">
+          <td><img [src]="product.item.image" alt="{{ product.item.title }}" class="product-img"></td>
+          <td>{{ product.item.title }}</td>
+          <td>{{ product.item.quantity }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn btn-secondary" (click)="closeModal()">Close</button>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
